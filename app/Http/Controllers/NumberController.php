@@ -6,7 +6,8 @@ use App\Models\Number;
 use Illuminate\Http\Request;
 use App\Traits\ApiResponse;
 use App\Http\Requests\NumberRequest;
-use App\Http\Resource\NumberResource;
+use App\Http\Resources\NumberResource;
+use Illuminate\Support\Facades\Http;
 
 
 class NumberController extends Controller
@@ -21,7 +22,9 @@ class NumberController extends Controller
             'number' => $numberData
         ]);
 
-        $response = Http::post('/api/numbers', ($numberData + 1));
+        $response = Http::timeout(5)->post('https://phyllotactical-heide-aquarian.ngrok-free.dev/api/numbers', [
+            'number' => $numberData + 1
+        ]);
 
         if (! $response->successful()) 
         {
@@ -32,7 +35,7 @@ class NumberController extends Controller
             );
         }
 
-        return $this->succesResponse([
+        return $this->successResponse([
             'number' => new NumberResource($number)
         ]);
     }
