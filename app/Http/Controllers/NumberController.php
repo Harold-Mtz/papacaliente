@@ -8,6 +8,7 @@ use App\Traits\ApiResponse;
 use App\Http\Requests\NumberRequest;
 use App\Http\Resources\NumberResource;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 
 
 class NumberController extends Controller
@@ -22,7 +23,7 @@ class NumberController extends Controller
             'number' => $numberData
         ]);
 
-        $response = Http::timeout(5)->post('https://phyllotactical-heide-aquarian.ngrok-free.dev/api/numbers', [
+        $response = Http::timeout(5)->post('https://sandee-tweediest-sasha.ngrok-free.dev/api/numbers', [
             'number' => $numberData + 1
         ]);
 
